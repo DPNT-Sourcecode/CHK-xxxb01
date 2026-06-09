@@ -18,6 +18,7 @@ class CheckoutSolutionTest {
         assertEquals(20, checkout.checkout("C"))
         assertEquals(15, checkout.checkout("D"))
         assertEquals(40, checkout.checkout("E"))
+        assertEquals(10, checkout.checkout("F"))
     }
 
     @Test
@@ -65,4 +66,12 @@ class CheckoutSolutionTest {
     fun freeBAndPaidBInteraction() {
         assertEquals(110, checkout.checkout("EEBB"))
     }
+
+    @Test
+    fun appliesTwoFGetOneFFreeOffer() {
+        assertEquals(20, checkout.checkout("FFF"))
+        assertEquals(30, checkout.checkout("FFFF"))
+        assertEquals(40, checkout.checkout("FFFFFF"))
+    }
 }
+

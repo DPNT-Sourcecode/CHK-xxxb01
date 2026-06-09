@@ -72,6 +72,8 @@ class CheckoutSolution {
             'C' to Sku(20),
             'D' to Sku(15),
             'E' to Sku(40, listOf(BuyNGetOtherFree(2, 'B', 1))),
+            'F' to Sku(10, listOf(BundleOffer(3, 20))),
         )
     }
 }
+
