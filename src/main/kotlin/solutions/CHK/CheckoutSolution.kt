@@ -11,9 +11,10 @@ class CheckoutSolution {
         }
 
         val freeCounts = applyCrossItemOffers(counts)
+        var total = applyGroupBundleOffers(counts)
 
-        var total = 0
         for ((sku, count) in counts) {
+            if (count == 0) continue
             val item = CATALOG[sku]!!
             val free = freeCounts.getOrDefault(sku, 0)
             val paid = count - free
@@ -44,6 +45,41 @@ class CheckoutSolution {
         return freeCounts
     }
 
+    private fun applyGroupBundleOffers(counts: MutableMap<Char, Int>): Int {
+        val processed = mutableSetOf<Set<Char>>()
+        var total = 0
+        for ((_, item) in CATALOG) {
+            for (offer in item.offers.filterIsInstance<GroupBundleOffer>()) {
+                if (offer.members in processed) continue
+                processed.add(offer.members)
+                total += priceGroupBundle(counts, offer)
+            }
+        }
+        return total
+    }
+
+    private fun priceGroupBundle(counts: MutableMap<Char, Int>, offer: GroupBundleOffer): Int {
+        val prices = mutableListOf<Int>()
+        for (sku in offer.members) {
+            val count = counts.remove(sku) ?: 0
+            val unitPrice = CATALOG[sku]!!.unitPrice
+            repeat(count) { prices.add(unitPrice) }
+        }
+        prices.sortDescending()
+
+        var total = 0
+        var i = 0
+        while (i + offer.quantity <= prices.size) {
+            val groupSum = (i until i + offer.quantity).sumOf { prices[it] }
+            total += minOf(offer.price, groupSum)
+            i += offer.quantity
+        }
+        while (i < prices.size) {
+            total += prices[i++]
+        }
+        return total
+    }
+
     private fun bundlePrice(count: Int, unitPrice: Int, offers: List<BundleOffer>): Int {
         if (count == 0) return 0
         var best = count * unitPrice
@@ -64,8 +100,16 @@ class CheckoutSolution {
         val freeSku: Char,
         val freeQty: Int,
     ) : Offer
+    private data class GroupBundleOffer(
+        val members: Set<Char>,
+        val quantity: Int,
+        val price: Int,
+    ) : Offer
 
     companion object {
+        private val STXYZ_GROUP = setOf('S', 'T', 'X', 'Y', 'Z')
+        private val STXYZ_OFFER = GroupBundleOffer(STXYZ_GROUP, 3, 45)
+
         private val CATALOG = mapOf(
             'A' to Sku(50, listOf(BundleOffer(3, 130), BundleOffer(5, 200))),
             'B' to Sku(30, listOf(BundleOffer(2, 45))),
@@ -77,7 +121,7 @@ class CheckoutSolution {
             'H' to Sku(10, listOf(BundleOffer(5, 45), BundleOffer(10, 80))),
             'I' to Sku(35),
             'J' to Sku(60),
-            'K' to Sku(80, listOf(BundleOffer(2, 150))),
+            'K' to Sku(70, listOf(BundleOffer(2, 120))),
             'L' to Sku(90),
             'M' to Sku(15),
             'N' to Sku(40, listOf(BuyNGetOtherFree(3, 'M', 1))),
@@ -85,14 +129,15 @@ class CheckoutSolution {
             'P' to Sku(50, listOf(BundleOffer(5, 200))),
             'Q' to Sku(30, listOf(BundleOffer(3, 80))),
             'R' to Sku(50, listOf(BuyNGetOtherFree(3, 'Q', 1))),
-            'S' to Sku(30),
-            'T' to Sku(20),
+            'S' to Sku(20, listOf(STXYZ_OFFER)),
+            'T' to Sku(20, listOf(STXYZ_OFFER)),
             'U' to Sku(40, listOf(BundleOffer(4, 120))),
             'V' to Sku(50, listOf(BundleOffer(2, 90), BundleOffer(3, 130))),
             'W' to Sku(20),
-            'X' to Sku(90),
-            'Y' to Sku(10),
-            'Z' to Sku(50),
+            'X' to Sku(17, listOf(STXYZ_OFFER)),
+            'Y' to Sku(20, listOf(STXYZ_OFFER)),
+            'Z' to Sku(21, listOf(STXYZ_OFFER)),
         )
     }
 }
+

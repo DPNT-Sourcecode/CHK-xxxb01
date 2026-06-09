@@ -80,11 +80,20 @@ class CheckoutSolutionTest {
     @Test
     fun appliesNewProductBundles() {
         assertEquals(45, checkout.checkout("HHHHH"))
-        assertEquals(150, checkout.checkout("KK"))
+        assertEquals(120, checkout.checkout("KK"))
         assertEquals(200, checkout.checkout("PPPPP"))
         assertEquals(80, checkout.checkout("QQQ"))
         assertEquals(90, checkout.checkout("VV"))
-        assertEquals(50, checkout.checkout("Z"))
+        assertEquals(21, checkout.checkout("Z"))
+    }
+
+    @Test
+    fun appliesGroupBundleOffer() {
+        assertEquals(45, checkout.checkout("STX"))
+        assertEquals(45, checkout.checkout("SSS"))
+        assertEquals(40, checkout.checkout("ST"))
+        assertEquals(65, checkout.checkout("SSZZ"))
+        assertEquals(82, checkout.checkout("STXYZ"))
     }
 
     @Test
@@ -101,3 +110,4 @@ class CheckoutSolutionTest {
         assertEquals(240, checkout.checkout("UUUUUUUU"))
     }
 }
+
