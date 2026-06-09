@@ -87,7 +87,7 @@ class CheckoutSolution {
             'R' to Sku(50, listOf(BuyNGetOtherFree(3, 'Q', 1))),
             'S' to Sku(30),
             'T' to Sku(20),
-            'U' to Sku(40, listOf(BundleOffer(3, 80))),
+            'U' to Sku(40, listOf(BundleOffer(4, 120))),
             'V' to Sku(50, listOf(BundleOffer(2, 90), BundleOffer(3, 130))),
             'W' to Sku(20),
             'X' to Sku(90),
@@ -96,5 +96,3 @@ class CheckoutSolution {
         )
     }
 }
-
-

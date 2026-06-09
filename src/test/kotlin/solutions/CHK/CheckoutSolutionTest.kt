@@ -95,9 +95,9 @@ class CheckoutSolutionTest {
 
     @Test
     fun appliesThreeUGetOneUFreeOffer() {
-        assertEquals(80, checkout.checkout("UUU"))
+        assertEquals(120, checkout.checkout("UUU"))
+        assertEquals(120, checkout.checkout("UUUU"))
+        assertEquals(160, checkout.checkout("UUUUU"))
+        assertEquals(240, checkout.checkout("UUUUUUUU"))
     }
 }
-
-
-
