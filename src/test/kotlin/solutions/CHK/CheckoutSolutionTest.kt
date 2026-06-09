@@ -51,7 +51,8 @@ class CheckoutSolutionTest {
 
     @Test
     fun picksOptimalMixOfAOffers() {
-        assertEquals(280, checkout.checkout("AAAAAAA"))
+        assertEquals(300, checkout.checkout("AAAAAAA"))
+        assertEquals(330, checkout.checkout("AAAAAAAA"))
     }
 
     @Test
@@ -65,4 +66,3 @@ class CheckoutSolutionTest {
         assertEquals(110, checkout.checkout("EEBB"))
     }
 }
-
