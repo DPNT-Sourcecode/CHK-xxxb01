@@ -19,6 +19,9 @@ class CheckoutSolutionTest {
         assertEquals(15, checkout.checkout("D"))
         assertEquals(40, checkout.checkout("E"))
         assertEquals(10, checkout.checkout("F"))
+        assertEquals(20, checkout.checkout("G"))
+        assertEquals(10, checkout.checkout("H"))
+        assertEquals(35, checkout.checkout("I"))
     }
 
     @Test
@@ -95,5 +98,6 @@ class CheckoutSolutionTest {
         assertEquals(80, checkout.checkout("UUU"))
     }
 }
+
 
 
