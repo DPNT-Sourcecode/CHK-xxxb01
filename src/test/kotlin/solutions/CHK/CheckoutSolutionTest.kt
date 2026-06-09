@@ -1,0 +1,45 @@
+package solutions.CHK
+
+import org.junit.jupiter.api.Assertions.assertEquals
+import org.junit.jupiter.api.Test
+
+class CheckoutSolutionTest {
+    private val checkout = CheckoutSolution()
+
+    @Test
+    fun emptyBasketReturnsZero() {
+        assertEquals(0, checkout.checkout(""))
+    }
+
+    @Test
+    fun singleItemsAtUnitPrice() {
+        assertEquals(50, checkout.checkout("A"))
+        assertEquals(30, checkout.checkout("B"))
+        assertEquals(20, checkout.checkout("C"))
+        assertEquals(15, checkout.checkout("D"))
+    }
+
+    @Test
+    fun appliesMultiBuyOffers() {
+        assertEquals(130, checkout.checkout("AAA"))
+        assertEquals(45, checkout.checkout("BB"))
+    }
+
+    @Test
+    fun appliesOffersWithRemainder() {
+        assertEquals(180, checkout.checkout("AAAA"))
+        assertEquals(75, checkout.checkout("BBB"))
+    }
+
+    @Test
+    fun mixedBasket() {
+        assertEquals(175, checkout.checkout("AAABB"))
+        assertEquals(115, checkout.checkout("ABCD"))
+    }
+
+    @Test
+    fun illegalInputReturnsMinusOne() {
+        assertEquals(-1, checkout.checkout("E"))
+        assertEquals(-1, checkout.checkout("ABZ"))
+    }
+}
