@@ -10,29 +10,69 @@ class CheckoutSolution {
             counts.merge(sku, 1, Int::plus)
         }
 
-        return counts.entries.sumOf { (sku, count) ->
-            priceFor(count, CATALOG[sku]!!)
+        val freeCounts = applyCrossItemOffers(counts)
+
+        var total = 0
+        for ((sku, count) in counts) {
+            val item = CATALOG[sku]!!
+            val free = freeCounts.getOrDefault(sku, 0)
+            val paid = count - free
+            val bundleOffers = item.offers.filterIsInstance<BundleOffer>()
+            total += if (bundleOffers.isNotEmpty()) {
+                bundlePrice(paid, item.unitPrice, bundleOffers)
+            } else {
+                paid * item.unitPrice
+            }
         }
+        return total
     }
 
-    private fun priceFor(count: Int, sku: Sku): Int {
-        if (sku.offers.isEmpty()) return count * sku.unitPrice
+    private fun applyCrossItemOffers(counts: MutableMap<Char, Int>): Map<Char, Int> {
+        val freeCounts = mutableMapOf<Char, Int>()
+        for ((sku, item) in CATALOG) {
+            val count = counts.getOrDefault(sku, 0)
+            for (offer in item.offers.filterIsInstance<BuyNGetOtherFree>()) {
+                val groups = count / offer.requiredQty
+                if (groups == 0) continue
+                val available = counts.getOrDefault(offer.freeSku, 0) - freeCounts.getOrDefault(offer.freeSku, 0)
+                val free = minOf(groups * offer.freeQty, available)
+                if (free > 0) {
+                    freeCounts.merge(offer.freeSku, free, Int::plus)
+                }
+            }
+        }
+        return freeCounts
+    }
 
-        val offer = sku.offers.maxBy { it.quantity }
-        val offerGroups = count / offer.quantity
-        val remainder = count % offer.quantity
-        return offerGroups * offer.price + remainder * sku.unitPrice
+    private fun bundlePrice(count: Int, unitPrice: Int, offers: List<BundleOffer>): Int {
+        if (count == 0) return 0
+        var best = count * unitPrice
+        for (offer in offers) {
+            if (count >= offer.quantity) {
+                best = minOf(best, offer.price + bundlePrice(count - offer.quantity, unitPrice, offers))
+            }
+        }
+        return best
     }
 
     private data class Sku(val unitPrice: Int, val offers: List<Offer> = emptyList())
-    private data class Offer(val quantity: Int, val price: Int)
+
+    private sealed interface Offer
+    private data class BundleOffer(val quantity: Int, val price: Int) : Offer
+    private data class BuyNGetOtherFree(
+        val requiredQty: Int,
+        val freeSku: Char,
+        val freeQty: Int,
+    ) : Offer
 
     companion object {
         private val CATALOG = mapOf(
-            'A' to Sku(50, listOf(Offer(3, 130))),
-            'B' to Sku(30, listOf(Offer(2, 45))),
+            'A' to Sku(50, listOf(BundleOffer(3, 130), BundleOffer(5, 200))),
+            'B' to Sku(30, listOf(BundleOffer(2, 45))),
             'C' to Sku(20),
             'D' to Sku(15),
+            'E' to Sku(40, listOf(BuyNGetOtherFree(2, 'B', 1))),
         )
     }
 }
+

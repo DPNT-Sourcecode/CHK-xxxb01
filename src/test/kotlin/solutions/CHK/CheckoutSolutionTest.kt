@@ -17,6 +17,7 @@ class CheckoutSolutionTest {
         assertEquals(30, checkout.checkout("B"))
         assertEquals(20, checkout.checkout("C"))
         assertEquals(15, checkout.checkout("D"))
+        assertEquals(40, checkout.checkout("E"))
     }
 
     @Test
@@ -39,7 +40,29 @@ class CheckoutSolutionTest {
 
     @Test
     fun illegalInputReturnsMinusOne() {
-        assertEquals(-1, checkout.checkout("E"))
+        assertEquals(-1, checkout.checkout("Z"))
         assertEquals(-1, checkout.checkout("ABZ"))
     }
+
+    @Test
+    fun appliesFiveAForTwoHundredOffer() {
+        assertEquals(200, checkout.checkout("AAAAA"))
+    }
+
+    @Test
+    fun picksOptimalMixOfAOffers() {
+        assertEquals(280, checkout.checkout("AAAAAAA"))
+    }
+
+    @Test
+    fun appliesTwoEGetBFreeOffer() {
+        assertEquals(80, checkout.checkout("EE"))
+        assertEquals(80, checkout.checkout("EEB"))
+    }
+
+    @Test
+    fun freeBAndPaidBInteraction() {
+        assertEquals(110, checkout.checkout("EEBB"))
+    }
 }
+
