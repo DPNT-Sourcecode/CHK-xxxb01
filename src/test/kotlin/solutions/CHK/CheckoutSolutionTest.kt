@@ -41,8 +41,8 @@ class CheckoutSolutionTest {
 
     @Test
     fun illegalInputReturnsMinusOne() {
-        assertEquals(-1, checkout.checkout("Z"))
-        assertEquals(-1, checkout.checkout("ABZ"))
+        assertEquals(-1, checkout.checkout("a"))
+        assertEquals(-1, checkout.checkout("AB@"))
     }
 
     @Test
@@ -73,5 +73,27 @@ class CheckoutSolutionTest {
         assertEquals(30, checkout.checkout("FFFF"))
         assertEquals(40, checkout.checkout("FFFFFF"))
     }
+
+    @Test
+    fun appliesNewProductBundles() {
+        assertEquals(45, checkout.checkout("HHHHH"))
+        assertEquals(150, checkout.checkout("KK"))
+        assertEquals(200, checkout.checkout("PPPPP"))
+        assertEquals(80, checkout.checkout("QQQ"))
+        assertEquals(90, checkout.checkout("VV"))
+        assertEquals(50, checkout.checkout("Z"))
+    }
+
+    @Test
+    fun appliesCrossItemOffersForNewProducts() {
+        assertEquals(120, checkout.checkout("NNNM"))
+        assertEquals(150, checkout.checkout("RRRQ"))
+    }
+
+    @Test
+    fun appliesThreeUGetOneUFreeOffer() {
+        assertEquals(80, checkout.checkout("UUU"))
+    }
 }
+
 

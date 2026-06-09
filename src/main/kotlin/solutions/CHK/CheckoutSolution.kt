@@ -73,7 +73,28 @@ class CheckoutSolution {
             'D' to Sku(15),
             'E' to Sku(40, listOf(BuyNGetOtherFree(2, 'B', 1))),
             'F' to Sku(10, listOf(BundleOffer(3, 20))),
+            'G' to Sku(20),
+            'H' to Sku(10, listOf(BundleOffer(5, 45), BundleOffer(10, 80))),
+            'I' to Sku(35),
+            'J' to Sku(60),
+            'K' to Sku(80, listOf(BundleOffer(2, 150))),
+            'L' to Sku(90),
+            'M' to Sku(15),
+            'N' to Sku(40, listOf(BuyNGetOtherFree(3, 'M', 1))),
+            'O' to Sku(10),
+            'P' to Sku(50, listOf(BundleOffer(5, 200))),
+            'Q' to Sku(30, listOf(BundleOffer(3, 80))),
+            'R' to Sku(50, listOf(BuyNGetOtherFree(3, 'Q', 1))),
+            'S' to Sku(30),
+            'T' to Sku(20),
+            'U' to Sku(40, listOf(BundleOffer(3, 80))),
+            'V' to Sku(50, listOf(BundleOffer(2, 90), BundleOffer(3, 130))),
+            'W' to Sku(20),
+            'X' to Sku(90),
+            'Y' to Sku(10),
+            'Z' to Sku(50),
         )
     }
 }
+
 
